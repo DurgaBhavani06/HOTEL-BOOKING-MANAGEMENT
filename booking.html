@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking Management</title>
+  <style>
+    body {
+      background-image: url('book.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      font-family: Arial, sans-serif;
+    }
+    ul {
+      margin: 10px 0 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul li {
+      float: left;
+      width: 168px;
+      height: 40px;
+      background-color: #E89E00;
+      line-height: 40px;
+      text-align: center;
+      font-size: 20px;
+      margin-right: 2px;
+      border-radius: 20px;
+      border: 4px solid gray;
+    }
+    ul li a {
+      text-decoration: none;
+      color: #000;
+      display: block;
+    }
+    ul li a:hover {
+      background-color: #0EA101;
+      border-radius: 20px;
+    }
+    h1 {
+      color: black;
+      font-weight: bold;
+      font-size: 50px;
+      text-align: center;
+      background-color: #E89E00;
+      padding: 10px;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 15px;
+    }
+    .form-container input, .form-container select {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    .form-container label {
+      font-weight: bold;
+    }
+    .proceed-button {
+      display: block;
+      width: 200px;
+      margin: 30px auto;
+      text-align: center;
+      background-color: #E89E00;
+      border: 4px solid gray;
+      border-radius: 20px;
+      padding: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .proceed-button:hover {
+      background-color: #0EA101;
+    }
+    #billSection {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+    #billSection p {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    table.rate-table {
+      width: 100%;
+      text-align: center;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+    table.rate-table th, table.rate-table td {
+      padding: 10px;
+      border: 1px solid gray;
+    }
+    table.rate-table th {
+      background-color: #E89E00;
+      color: black;
+    }
+    table.rate-table td {
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+
+<ul>
+  <li><a href="index.html">BACK</a></li>
+</ul>
+
+<h1>HOTEL BOOKING</h1>
+
+<div class="form-container">
+
+  <!-- Room Rate Table -->
+  <table class="rate-table">
+    <thead>
+      <tr>
+        <th>Bed Type</th>
+        <th>Accommodation</th>
+        <th>Rate per Room/Day</th>
+        <th>Max Persons</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>SINGLE</td><td>GENERAL</td><td>₹1000</td><td>3</td></tr>
+      <tr><td>SINGLE</td><td>PREMIUM</td><td>₹2000</td><td>3</td></tr>
+      <tr><td>DOUBLE</td><td>GENERAL</td><td>₹3000</td><td>6</td></tr>
+      <tr><td>DOUBLE</td><td>PREMIUM</td><td>₹4000</td><td>6</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Food Rate Table -->
+  <h3 style="text-align:center;">Food Package Rates (Per Person/Day)</h3>
+  <table class="rate-table">
+    <thead><tr><th>Food Option</th><th>Rate</th></tr></thead>
+    <tbody>
+      <tr><td>BREAKFAST</td><td>₹150</td></tr>
+      <tr><td>LUNCH</td><td>₹300</td></tr>
+      <tr><td>DINNER</td><td>₹250</td></tr>
+      <tr><td>ALL MEALS</td><td>₹600</td></tr>
+      <tr><td>FAMILY PACK</td><td>₹500</td></tr>
+      <tr><td>BAHUBALI MEAL</td><td>₹800</td></tr>
+      <tr><td>CHINESE LUNCH</td><td>₹350</td></tr>
+      <tr><td>VEG PACK</td><td>₹300</td></tr>
+      <tr><td>FULL DAY FOOD</td><td>₹900</td></tr>
+    </tbody>
+  </table>
+
+  <form id="bookingForm">
+    <label>First Name:</label>
+    <input type="text" id="FN" onfocus="highlight(this)" onblur="capitalizeFirstName()">
+    <label>Last Name:</label>
+    <input type="text" id="LN" onfocus="highlight(this)" onblur="capitalizeLastName()">
+    <label>Email:</label>
+    <input type="email" id="email">
+    <label>Address:</label>
+    <input type="text" onfocus="highlight(this)" placeholder="Enter your address">
+
+    <label>Adhaar:</label>
+    <input type="text" onfocus="highlight(this)" placeholder="Enter your Aadhaar number">
+
+    <label>Phone:</label>
+    <input type="text" onfocus="highlight(this)" placeholder="+91XXXXXXXXXX">
+    <label>Number of Persons:</label>
+    <select id="numPersons">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+      <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+    </select>
+
+    <label>Number of SINGLE GENERAL Rooms:</label>
+    <input type="number" id="singleGeneralRooms" min="0" value="0">
+    <label>Number of SINGLE PREMIUM Rooms:</label>
+    <input type="number" id="singlePremiumRooms" min="0" value="0">
+    <label>Number of DOUBLE GENERAL Rooms:</label>
+    <input type="number" id="doubleGeneralRooms" min="0" value="0">
+    <label>Number of DOUBLE PREMIUM Rooms:</label>
+    <input type="number" id="doublePremiumRooms" min="0" value="0">
+
+    <label>Select Food Option:</label>
+    <select id="foodOption">
+      <option value="NONE">NONE</option>
+      <option value="BREAKFAST">BREAKFAST - ₹150</option>
+      <option value="LUNCH">LUNCH - ₹300</option>
+      <option value="DINNER">DINNER - ₹250</option>
+      <option value="ALL_MEALS">ALL MEALS - ₹600</option>
+      <option value="FAMILY_PACK">FAMILY PACK - ₹500</option>
+      <option value="BAHUBALI_MEAL">BAHUBALI MEAL - ₹800</option>
+      <option value="CHINESE_LUNCH">CHINESE_LUNCH - ₹350</option>
+      <option value="VEG_PACK">VEG PACK - ₹300</option>
+      <option value="FULL_DAY">FULL DAY FOOD - ₹900</option>
+    </select>
+
+    <label>Select Laundry Service:</label>
+    <select id="laundryOption">
+      <option value="NONE">NONE</option>
+      <option value="BASIC">BASIC - ₹100/day</option>
+      <option value="EXPRESS">EXPRESS - ₹200/day</option>
+    </select>
+
+    <label>Booking Date:</label>
+    <input type="text" id="bookingDate" placeholder="DD/MM/YYYY">
+    <label>Leaving Date:</label>
+    <input type="text" id="leavingDate" placeholder="DD/MM/YYYY">
+
+    <label>Select Payment Option:</label>
+    <select id="paymentOption">
+      <option value="CREDIT CARD">CREDIT CARD</option>
+      <option value="DEBIT CARD">DEBIT CARD</option>
+      <option value="NEFT">NEFT</option>
+      <option value="NET BANKING">NET BANKING</option>
+    </select>
+    <label>Select UPI:</label>
+    <select id="upiOption">
+      <option value="payTM">payTM</option>
+      <option value="PHONE PAY">PHONE PAY</option>
+      <option value="GOOGLE PAY">GOOGLE PAY</option>
+    </select>
+  </form>
+
+  <div class="proceed-button" onclick="proceed()">SUBMIT</div>
+
+  <div id="billSection">
+    <h2 style="text-align:center;">Booking Summary</h2>
+    <p><strong>Name:</strong> <span id="billName"></span></p>
+    <p><strong>Email:</strong> <span id="billEmail"></span></p>
+    <p><strong>Persons:</strong> <span id="billPersons"></span></p>
+    <p><strong>Rooms Booked:</strong></p>
+    <p>SINGLE GENERAL: <span id="billSG"></span></p>
+    <p>SINGLE PREMIUM: <span id="billSP"></span></p>
+    <p>DOUBLE GENERAL: <span id="billDG"></span></p>
+    <p>DOUBLE PREMIUM: <span id="billDP"></span></p>
+    <p><strong>Food Option:</strong> <span id="billFood"></span></p>
+    <p><strong>Food Charges:</strong> ₹<span id="billFoodCharge"></span></p>
+    <p><strong>Laundry Option:</strong> <span id="billLaundry"></span></p>
+    <p><strong>Laundry Charges:</strong> ₹<span id="billLaundryCharge"></span></p>
+    <p><strong>Booking Date:</strong> <span id="billBookDate"></span></p>
+    <p><strong>Leaving Date:</strong> <span id="billLeaveDate"></span></p>
+    <p><strong>Duration:</strong> <span id="billDays"></span> day(s)</p>
+    <p><strong>Payment Mode:</strong> <span id="billPayment"></span></p>
+    <p><strong>UPI Option:</strong> <span id="billUPI"></span></p>
+    <p><strong>Total Amount:</strong> ₹<span id="billTotal"></span></p>
+  </div>
+</div>
+
+<script>
+function highlight(x) { x.style.background = "#E89E00"; }
+function capitalizeFirstName() { document.getElementById("FN").value = document.getElementById("FN").value.toUpperCase(); }
+function capitalizeLastName() { document.getElementById("LN").value = document.getElementById("LN").value.toUpperCase(); }
+
+function getNumberOfDays(startDateStr, endDateStr) {
+  const [d1, m1, y1] = startDateStr.split("/").map(Number);
+  const [d2, m2, y2] = endDateStr.split("/").map(Number);
+  const startDate = new Date(y1, m1 - 1, d1);
+  const endDate = new Date(y2, m2 - 1, d2);
+  const diff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+  return diff > 0 ? diff : 1;
+}
+
+function getFoodCharge(option, days, persons) {
+  const price = {
+    "NONE": 0, "BREAKFAST": 150, "LUNCH": 300, "DINNER": 250,
+    "ALL_MEALS": 600, "FAMILY_PACK": 500, "BAHUBALI_MEAL": 800,
+    "CHINESE_LUNCH": 350, "VEG_PACK": 300, "FULL_DAY": 900
+  };
+  return price[option] * days * persons;
+}
+
+function getLaundryCharge(option, days, persons) {
+  const price = { "NONE": 0, "BASIC": 100, "EXPRESS": 200 };
+  return price[option] * days * persons;
+}
+
+function proceed() {
+  const fn = document.getElementById("FN").value.trim();
+  const ln = document.getElementById("LN").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const persons = parseInt(document.getElementById("numPersons").value);
+  const sg = parseInt(document.getElementById("singleGeneralRooms").value);
+  const sp = parseInt(document.getElementById("singlePremiumRooms").value);
+  const dg = parseInt(document.getElementById("doubleGeneralRooms").value);
+  const dp = parseInt(document.getElementById("doublePremiumRooms").value);
+  const food = document.getElementById("foodOption").value;
+  const laundry = document.getElementById("laundryOption").value;
+  const bookDate = document.getElementById("bookingDate").value.trim();
+  const leaveDate = document.getElementById("leavingDate").value.trim();
+  const payment = document.getElementById("paymentOption").value;
+  const upi = document.getElementById("upiOption").value;
+
+  if (!fn || !ln || !email || !bookDate || !leaveDate) {
+    alert("KINDLY FILL ALL THE DETAILS");
+    return;
+  }
+
+  const days = getNumberOfDays(bookDate, leaveDate);
+  const roomCharge = (sg * 1000 + sp * 2000 + dg * 3000 + dp * 4000) * days;
+  const foodCharge = getFoodCharge(food, days, persons);
+  const laundryCharge = getLaundryCharge(laundry, days, persons);
+  const total = roomCharge + foodCharge + laundryCharge;
+
+  alert(`Hello ${fn} ${ln}, your booking was successfully submitted for ${days} day(s)!`);
+
+  document.getElementById("billName").textContent = fn + " " + ln;
+  document.getElementById("billEmail").textContent = email;
+  document.getElementById("billPersons").textContent = persons;
+  document.getElementById("billSG").textContent = sg;
+  document.getElementById("billSP").textContent = sp;
+  document.getElementById("billDG").textContent = dg;
+  document.getElementById("billDP").textContent = dp;
+  document.getElementById("billFood").textContent = food;
+  document.getElementById("billFoodCharge").textContent = foodCharge;
+  document.getElementById("billLaundry").textContent = laundry;
+  document.getElementById("billLaundryCharge").textContent = laundryCharge;
+  document.getElementById("billBookDate").textContent = bookDate;
+  document.getElementById("billLeaveDate").textContent = leaveDate;
+  document.getElementById("billDays").textContent = days;
+  document.getElementById("billPayment").textContent = payment;
+  document.getElementById("billUPI").textContent = upi;
+  document.getElementById("billTotal").textContent = total;
+  document.getElementById("billSection").style.display = "block";
+}
+</script>
+</body>
+</html>
